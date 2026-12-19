@@ -1,6 +1,6 @@
-# Staff Memory
+# People Memory
 
-Staff Memory is a private, API-first system for helping one person remember
+People Memory is a private, API-first system for helping one person remember
 useful information about the people who matter to them.
 
 It is designed for details such as birthdays, favorite things, life context,
@@ -39,7 +39,7 @@ requirements.
 ## Repository structure
 
 ```text
-staff-memory-ai/
+people-memory/
 ├── docs/                         # Project decisions and product direction
 ├── reference/legacy-prototype/   # Old prototype, kept for reference only
 ├── README.md                     # Human-facing project overview

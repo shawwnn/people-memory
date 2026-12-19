@@ -159,8 +159,8 @@ retrieval matter more than visual polish.
 ### Naming
 
 “Reverse API” is an interesting concept and could be the internal project idea,
-but it may be too technical as a product name. “Staff Memory” is also probably
-too narrow if the system is about all the people in my life.
+but it may be too technical as a product name. “People Memory” is a clearer
+name if the system is about all the people in my life.
 
 Possible working names can remain open for now. Naming should follow a clearer
 understanding of the product rather than drive the product prematurely.

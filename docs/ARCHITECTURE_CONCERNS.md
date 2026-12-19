@@ -150,6 +150,55 @@ may contain sensitive information. The design must include:
 - a clear distinction between a person's volunteered information and my own
   interpretation.
 
+## Public repository and private data
+
+The root repository may be public. Public code is acceptable; public personal
+data is not.
+
+The repository may contain:
+
+- source code;
+- database migrations and schema definitions;
+- API contracts;
+- fictional or fully anonymized examples;
+- documentation.
+
+The repository must never contain:
+
+- real people-memory records;
+- church or pastoral notes;
+- RAG source text or embeddings;
+- Supabase secret keys;
+- `.env` files or credentials;
+- exported production data or database backups.
+
+An API URL and a browser-safe Supabase publishable key may be visible in a
+public client, but that does not make the data public. Every table containing
+personal data must have Row Level Security enabled and policies must restrict
+rows to the authenticated owner. Supabase documents that publishable keys only
+reach data allowed by RLS, while secret keys bypass RLS and must remain on a
+server or controlled backend. See the [Supabase API key guidance](https://supabase.com/docs/guides/getting-started/api-keys)
+and [Row Level Security guidance](https://supabase.com/docs/guides/database/postgres/row-level-security).
+
+RAG data is also private data. The original memory text and its embeddings must
+be stored in protected Supabase tables, and vector retrieval must apply the
+same authorization rules as ordinary memory retrieval. Supabase documents RLS
+controls for pgvector-based RAG retrieval in [RAG with permissions](https://supabase.com/docs/guides/ai/rag-with-permissions).
+
+If a future RAG feature sends retrieved text to an external model provider, that
+provider boundary becomes another privacy decision. We must decide what data
+may leave Supabase, which provider is trusted, and what retention policy applies
+before enabling it.
+
+Minimum security acceptance checks before storing real data:
+
+1. An unauthenticated request cannot read personal rows.
+2. An authenticated user cannot read another user's rows.
+3. Secret keys exist only in server-side environment variables.
+4. All seed and test data is fictional or anonymized.
+5. Every memory, interaction, follow-up, and embedding can be corrected or
+   deleted.
+
 ## Frontend consideration
 
 The new client should eventually be React with TypeScript. It should remain a
