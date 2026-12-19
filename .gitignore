@@ -1,0 +1,14 @@
+# Local system files
+.DS_Store
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# The old prototype remains a local reference with its own nested Git history.
+reference/legacy-prototype/
