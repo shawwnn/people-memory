@@ -29,9 +29,10 @@ The legacy frontend and backend retain their own nested Git histories under
 keeps the reference code available locally without mixing its old commits into
 the new product history.
 
-The new root repository will receive a remote named `origin` only after a new
-root-level remote repository has been created. The old frontend and backend
-`origin` remotes are not the origin for this new project.
+The root repository preserves its existing history and uses
+`https://github.com/shawwnn/people-memory.git` as its local `origin`. The hosted
+repository and its history still need verification. The old frontend and backend
+remotes are separate from the root origin.
 
 ## Priority order
 

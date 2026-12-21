@@ -65,12 +65,15 @@ administration dashboard are outside the first milestone.
 
 ## Documentation
 
+- [Database schema](docs/DATABASE_SCHEMA.md)
+- [API contract](docs/API_CONTRACT.md)
 - [Project direction](docs/PROJECT_DIRECTION.md)
 - [MVP profile questions](docs/MVP_PROFILE_QUESTIONS.md)
 - [Architecture concerns and decisions](docs/ARCHITECTURE_CONCERNS.md)
 
 ## Current status
 
-The project has a clean root Git repository and an archived legacy prototype.
-The next implementation milestone is to define the Supabase/Postgres schema
-and the first API contract for people, memories, interactions, and follow-ups.
+The initial Supabase migration and API contract are in place. The next
+milestone is to validate the migration against a development Supabase project
+and implement the structured question endpoint. The legacy prototype remains
+archived for reference.
